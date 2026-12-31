@@ -1,3 +1,5 @@
+import asyncio
+
 from app.planners.atomic import LogicalPlanner as AtomicPlanner
 
 
@@ -17,18 +19,23 @@ class LogicalPlanner(AtomicPlanner):
             self.next_bucket = None
             return
         links_to_use = []
+        waiting = False
         for agent in self.operation.agents:
             try:
                 possible = [l for l in await self._get_links(agent=agent)
                             if self._host_for(l.ability.ability_id) in (None, agent.host)]
             except Exception:
                 continue
-            next_link = await self._next_strict_link(agent, possible)
+            next_link, is_wait = await self._next_strict_link(agent, possible)
             if next_link:
                 links_to_use.append(await self.operation.apply(next_link))
+            elif is_wait:
+                waiting = True
         if links_to_use:
             self._applied = getattr(self, '_applied', 0) + len(links_to_use)
             await self.operation.wait_for_links_completion(links_to_use)
+        elif waiting:
+            await asyncio.sleep(15)
         else:
             self.next_bucket = None
 
@@ -40,11 +47,11 @@ class LogicalPlanner(AtomicPlanner):
             if ab_id in ran:
                 continue
             if ab_id in abil_id_to_link:
-                return abil_id_to_link[ab_id]
+                return abil_id_to_link[ab_id], False
             abilities = await data_svc.locate('abilities', match=dict(ability_id=ab_id))
             if not abilities:
                 continue
             if not abilities[0].find_executors(agent.executors, agent.platform):
                 continue
-            return None
-        return None
+            return None, True
+        return None, False
