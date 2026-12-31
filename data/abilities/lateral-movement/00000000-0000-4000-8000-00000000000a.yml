@@ -1,0 +1,33 @@
+- tactic: lateral-movement
+  technique_name: Protocol Tunneling
+  technique_id: T1572
+  name: MP-3b PsExec VS Code tunnel on DC
+  description: 'T1572 - NOP: tunnel WIN-SERVER da connected tu truoc (code.cmd + device
+    code 64F7-2553) - giu tunnel song'
+  executors:
+  - name: sh
+    platform: linux
+    command: echo "tunnel WIN-SERVER da connected tu truoc (code.cmd + device code
+      64F7-2553) - bo qua 3b"
+    code: null
+    language: null
+    build_target: null
+    payloads: []
+    uploads: []
+    timeout: 180
+    parsers: []
+    cleanup:
+    - 'echo "cleanup 3b: bo qua (giu tunnel song)"'
+    variations: []
+    additional_info: {}
+  requirements: []
+  privilege: ''
+  repeatable: false
+  buckets:
+  - lateral-movement
+  additional_info: {}
+  access: {}
+  singleton: false
+  plugin: stockpile
+  delete_payload: true
+  id: 00000000-0000-4000-8000-00000000000a
