@@ -110,6 +110,12 @@ class DataService(DataServiceInterface, BaseService):
             # Pickle is only used to load a local file that caldera creates. Pickled data is not
             # received over the network.
             ram = pickle.loads(store)  # nosec
+            for c_object in ram.get('operations', []):
+                try:
+                    if getattr(c_object, 'state', None) in ('running', 'paused'):
+                        c_object.state = 'finished'
+                except Exception:
+                    pass
             for key in ram.keys():
                 self.ram[key] = []
                 for c_object in ram[key]:

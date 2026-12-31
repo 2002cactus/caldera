@@ -1,0 +1,15 @@
+# Dat tai: caldera/data/sources/mustang_panda.yml
+id: 00000000-0000-4000-8000-00000000face
+name: mustang_panda_facts
+facts:
+  - {trait: user.name, value: nguyenvana}
+  - {trait: ws.ip, value: 192.168.80.10}
+  - {trait: ws.hostname, value: DESKTOP-CLIENT}
+  - {trait: dc.ip, value: 192.168.80.5}
+  - {trait: dc.hostname, value: WIN-SERVER}
+  - {trait: fs.ip, value: 192.168.80.5}
+  - {trait: subnet, value: 192.168.80.0/24}
+  - {trait: c2.file.server, value: "http://192.168.80.132/files"}
+  - {trait: rar.password, value: j5Tft5lLFFcQK}
+  - {trait: shadow.copy.num, value: "2"}
+  - {trait: ftp.url, value: "ftp://ftp_user:Gracious-Coat:123@192.168.80.132/do/"}

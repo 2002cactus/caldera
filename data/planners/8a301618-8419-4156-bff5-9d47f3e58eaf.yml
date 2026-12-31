@@ -1,0 +1,18 @@
+id: 8a301618-8419-4156-bff5-9d47f3e58eaf
+name: target_ws
+description: 'Custom planner: atomic nhung ghim ability theo host (pin_hosts). 1c
+  (extract RAR) va
+
+  1d (LNK double-click) chi chay tren workstation phishing victim (DESKTOP-CLIENT);
+
+  cac ability khac giu hanh vi atomic tren moi agent cua op.
+
+  '
+module: app.planners.target_one
+params:
+  pin_hosts:
+    00000000-0000-4000-8000-000000000003: DESKTOP-CLIENT
+    00000000-0000-4000-8000-000000000004: DESKTOP-CLIENT
+ignore_enforcement_modules: []
+allow_repeatable_abilities: false
+planner_id: 8a301618-8419-4156-bff5-9d47f3e58eaf

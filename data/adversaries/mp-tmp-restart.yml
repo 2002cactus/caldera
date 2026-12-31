@@ -1,0 +1,12 @@
+adversary_id: mp-tmp-restart
+name: mp-tmp-restart
+description: tmp restart implant probe
+atomic_ordering:
+- 97f51d6e-ce70-46e5-8465-fa869b35af3f
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+tags: []
+has_repeatable_abilities: false
+plugin: ''
+phase:
+  '1':
+  - 97f51d6e-ce70-46e5-8465-fa869b35af3f

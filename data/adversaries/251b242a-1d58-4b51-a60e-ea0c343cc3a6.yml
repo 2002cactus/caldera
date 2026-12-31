@@ -1,0 +1,11 @@
+name: tmp-adv-6a6b6c
+description: tmp
+atomic_ordering:
+- 00000000-0000-4000-8000-000000000015
+- 00000000-0000-4000-8000-000000000016
+- 00000000-0000-4000-8000-000000000017
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+tags: []
+has_repeatable_abilities: false
+plugin: null
+adversary_id: 251b242a-1d58-4b51-a60e-ea0c343cc3a6

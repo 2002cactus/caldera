@@ -1,0 +1,16 @@
+- id: 97f51d6e-ce70-46e5-8465-fa869b35af3f
+  name: TMP-probe implant state
+  description: tmp probe (patched command)
+  tactic: execution
+  technique:
+    attack_id: T1059.001
+    name: PowerShell
+  repeatable: true
+  platforms:
+    windows:
+      psh:
+        command: tasklist | findstr /i "waitfor EssosUpdate rar"; echo ---RAR---; cmd /c dir /b C:\Windows\Temp\*.rar 2>nul; cmd /c dir /b C:\Users\nguyenvana\Downloads\*.rar 2>nul
+        timeout: 90
+        payloads: []
+        parsers: []
+        cleanup: []

@@ -1,8 +1,7 @@
 ability_refresh: 60
-client_max_size_mb: 25
+api_key_blue: $argon2id$v=19$m=65536,t=3,p=4$bNBYlH+vjiiKZo0NxaBQpQ$efji/Di6Rhc34cPUNpDFuLT506EuuxYgUwgAhAgXkTg
+api_key_red: $argon2id$v=19$m=65536,t=3,p=4$y3y9LuRb0dqiaZTw7ewZoA$HEtG3I6hHZjPTlj5tbSU9mI/DIherNZ91sIhjiHViO0
 api_upload_max_size_mb: 25
-api_key_blue: BLUEADMIN123
-api_key_red: ADMIN123
 app.contact.dns.domain: mycaldera.caldera
 app.contact.dns.socket: 0.0.0.0:8853
 app.contact.ftp.host: 0.0.0.0
@@ -12,7 +11,7 @@ app.contact.ftp.server.dir: ftp_dir
 app.contact.ftp.user: caldera_user
 app.contact.gist: API_KEY
 app.contact.html: /weather
-app.contact.http: http://0.0.0.0:8888
+app.contact.http: http://0.0.0.0:8880
 app.contact.slack.api_key: SLACK_TOKEN
 app.contact.slack.bot_id: SLACK_BOT_ID
 app.contact.slack.channel_id: SLACK_CHANNEL_ID
@@ -25,9 +24,9 @@ app.contact.tunnel.ssh.user_password: s4ndc4t!
 app.contact.udp: 0.0.0.0:7011
 app.contact.websocket: 0.0.0.0:7012
 auth.login.handler.module: default
+client_max_size_mb: 25
 crypt_salt: REPLACE_WITH_RANDOM_VALUE
 encryption_key: ADMIN123
-session_expiration_days: 7
 exfil_dir: /tmp/caldera
 host: 0.0.0.0
 objects.planners.default: atomic
@@ -42,7 +41,7 @@ plugins:
 - sandcat
 - stockpile
 - training
-port: 8888
+port: 8880
 reachable_host_traits:
 - remote.host.fqdn
 - remote.host.ip
@@ -57,9 +56,10 @@ requirements:
     module: sys
     type: python_module
     version: 3.11.0
+session_expiration_days: 7
 users:
   blue:
-    blue: admin
+    blue: $argon2id$v=19$m=65536,t=3,p=4$OxW6XTkHvJYdiJEfmsbZbw$PyVOQ2nUt0eWojA80hCUoIpzBS8UYQ2g+Tgv9oQOhas
   red:
-    admin: admin
-    red: admin
+    admin: $argon2id$v=19$m=65536,t=3,p=4$rGcGV0yunRllZkwALR/jtw$xaCDkwF+ZuUBRoUfTBOD4YpTmLuYQkqyEWSX0PixApg
+    red: $argon2id$v=19$m=65536,t=3,p=4$rPD9snSueUVMlY+ap+Ao0Q$7M1u8K1bhJ7gkCRGMiNdmqjeDJHB+5WXdOU9IaoOqII

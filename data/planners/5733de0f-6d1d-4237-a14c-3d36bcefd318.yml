@@ -1,0 +1,12 @@
+---
+
+id: 5733de0f-6d1d-4237-a14c-3d36bcefd318
+name: target_kali
+description: |
+  Custom planner: atomic nhung ghim ability theo host (pin_hosts). Hien khong ghim
+  ability nao - sua params.pin_hosts de dan ability id vao host mong muon.
+module: app.planners.target_one
+params:
+  pin_hosts: {}
+ignore_enforcement_modules: []
+allow_repeatable_abilities: False

@@ -1,0 +1,9 @@
+name: tmp-probe-adv901
+description: tmp
+atomic_ordering:
+- aaa00000-0000-4000-8000-000000000901
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+tags: []
+has_repeatable_abilities: true
+plugin: null
+adversary_id: ecbed898-8547-4837-8e83-12d725706888
