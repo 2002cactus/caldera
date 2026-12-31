@@ -210,8 +210,7 @@ class Agent(FirstClassObjectInterface, BaseObject):
     async def heartbeat_modification(self, **kwargs):
         now = datetime.now(timezone.utc)
         self.last_seen = now
-        if self.trusted:
-            self.last_trusted_seen = now
+        self.last_trusted_seen = now
         self.update('pid', kwargs.get('pid'))
         self.update('ppid', kwargs.get('ppid'))
         self.update('server', kwargs.get('server'))

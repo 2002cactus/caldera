@@ -1,0 +1,12 @@
+---
+
+id: 211f2a9f-fc80-4e2d-bad5-6df3dbda82c4
+name: target_dc
+description: |
+  Custom planner: atomic nhung ghim ability theo host (pin_hosts). Hien khong ghim
+  ability nao - sua params.pin_hosts de dan ability id vao host mong muon.
+module: app.planners.target_one
+params:
+  pin_hosts: {}
+ignore_enforcement_modules: []
+allow_repeatable_abilities: False

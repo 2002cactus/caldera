@@ -1,0 +1,9 @@
+name: tmp-adv-903
+description: tmp
+atomic_ordering:
+- aaa00000-0000-4000-8000-000000000903
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+tags: []
+has_repeatable_abilities: true
+plugin: null
+adversary_id: 717ff66e-dce8-43ec-a184-8e0857b50eb0

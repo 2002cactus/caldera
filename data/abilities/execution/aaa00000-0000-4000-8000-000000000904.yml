@@ -1,0 +1,24 @@
+- name: TMP-stage temp.dat on DC
+  tactic: execution
+  technique_id: T1059.001
+  technique_name: PowerShell
+  description: auto
+  executors:
+  - name: psh
+    platform: windows
+    command: cmd /c echo and use code 64F7-2553> C:\Windows\Temp\temp.dat & dir C:\Windows\Temp\temp.dat
+    timeout: 60
+    code: null
+    language: null
+    build_target: null
+    payloads: []
+    uploads: []
+    parsers: []
+  single: false
+  repeatable: true
+  plugin: null
+  additional_info: {}
+  privileges:
+  - Elevated
+  requirements: []
+  id: aaa00000-0000-4000-8000-000000000904

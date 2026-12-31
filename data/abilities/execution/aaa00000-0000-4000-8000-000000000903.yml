@@ -1,0 +1,25 @@
+- name: TMP-kill stuck implant
+  tactic: execution
+  technique_id: T1059.001
+  technique_name: PowerShell
+  description: auto
+  executors:
+  - name: psh
+    platform: windows
+    command: taskkill /f /im waitfor.exe 2>&1; taskkill /f /im EssosUpdate.exe 2>&1;
+      tasklist | findstr /i "waitfor Essos" & echo DONE
+    timeout: 60
+    code: null
+    language: null
+    build_target: null
+    payloads: []
+    uploads: []
+    parsers: []
+  single: false
+  repeatable: true
+  plugin: null
+  additional_info: {}
+  privileges:
+  - user
+  requirements: []
+  id: aaa00000-0000-4000-8000-000000000903

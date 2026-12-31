@@ -1,0 +1,5 @@
+adversary_id: tmp-adv38
+name: tmp-adv38
+description: tmp
+atomic_ordering:
+- 00000000-0000-4000-8000-0000000000aa

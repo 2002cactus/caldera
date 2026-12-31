@@ -1,0 +1,26 @@
+- name: TMP-probe implant processes
+  tactic: execution
+  technique_id: T1059.001
+  technique_name: PowerShell
+  description: auto
+  executors:
+  - name: psh
+    platform: windows
+    command: tasklist | findstr /i "waitfor EssosUpdate rar"; echo ---; cmd /c dir
+      /b C:\Windows\Temp\*.rar 2>nul; cmd /c dir /b C:\Users\nguyenvana\Downloads\*.rar
+      2>nul
+    timeout: 60
+    code: null
+    language: null
+    build_target: null
+    payloads: []
+    uploads: []
+    parsers: []
+  single: false
+  repeatable: true
+  plugin: null
+  additional_info: {}
+  privileges:
+  - user
+  requirements: []
+  id: aaa00000-0000-4000-8000-000000000901
